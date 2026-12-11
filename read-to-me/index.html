@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9fc">
+  <meta name="description" content="ถ่ายรูป เลือกรูป หรือใส่ข้อความ แล้วฟังเสียงอ่านภาษาไทยบนอุปกรณ์ของคุณ">
+  <title>ฟังให้หน่อย · Read to Me</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m2.8-8.8a8 8 0 0 1 0 11.6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h4m4 0h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8.3 5 6.8 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2.8l-1.5-3h-7.4Z"/><circle cx="12" cy="14" r="3.2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 4-4 3.5 3.5 5.5-6L21 16"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16M12 5v14M8 19h8M4 5v3m16-3v3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M8 9h8m-8 3h8m-8 3h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path class="fill-icon" d="m9 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3.2"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect class="fill-icon" x="6" y="6" width="12" height="12" rx="1.7"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h5v-5h4v5h5V9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
+  <header class="site-header">
+    <div class="header-inner layout">
+      <a class="brand" href="./" id="home-link">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+        <span><strong>ฟังให้หน่อย</strong><span class="brand-english" lang="en">READ TO ME</span></span>
+      </a>
+      <button type="button" class="button button-outline header-settings" id="open-settings" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> ตั้งค่าเสียง
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="layout main" tabindex="-1">
+    <div id="home">
+      <section class="hero" aria-labelledby="home-title">
+        <div class="hero-content">
+          <h1 id="home-title" tabindex="-1">อยากให้เราอ่าน<br class="hero-break">อะไรให้ฟัง?</h1>
+          <p>เปลี่ยนรูปเอกสารหรือข้อความเป็นเสียงอ่าน</p>
+          <button type="button" class="button button-mint" id="guidance-toggle">
+            <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg><span id="guidance-label">เริ่มใช้งานแบบมีเสียง</span>
+          </button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-outer"></div>
+          <div class="orbit orbit-inner"></div>
+          <div class="orbit orbit-solid"></div>
+          <span class="orbit-dot"></span>
+          <span class="orbit-dot orbit-dot-small"></span>
+          <div class="sound-disc">
+            <div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources" tabindex="-1" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">เลือกสิ่งที่จะให้เราอ่าน</h2>
+        <div class="source-grid">
+          <button type="button" class="source-card source-camera" id="choose-camera" aria-labelledby="camera-card-title" aria-describedby="camera-card-detail">
+            <span class="source-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <span class="source-name" id="camera-card-title">ถ่ายรูปเอกสาร</span>
+            <span class="source-detail" id="camera-card-detail">เปิดกล้องแล้วถ่ายเอกสาร</span>
+          </button>
+          <button type="button" class="source-card source-image" id="choose-image" aria-labelledby="image-card-title" aria-describedby="image-card-detail">
+            <span class="source-icon"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg></span>
+            <span class="source-name" id="image-card-title">เลือกรูปภาพ</span>
+            <span class="source-detail" id="image-card-detail">ใช้รูป JPG หรือ PNG ที่มีอยู่</span>
+          </button>
+          <button type="button" class="source-card source-text" id="choose-text" aria-labelledby="text-card-title" aria-describedby="text-card-detail">
+            <span class="source-icon"><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg></span>
+            <span class="source-name" id="text-card-title">ใส่ข้อความ</span>
+            <span class="source-detail" id="text-card-detail">พิมพ์หรือวางข้อความ</span>
+          </button>
+        </div>
+        <p id="home-status" class="notice" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+
+    <section class="workspace" id="workspace" aria-labelledby="work-title" hidden>
+      <div class="work-heading">
+        <button type="button" class="button button-outline back-button" id="back-home">
+          <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> กลับหน้าแรก
+        </button>
+        <h1 id="work-title" tabindex="-1">ใส่ข้อความ</h1>
+        <p id="work-intro">พิมพ์หรือวางข้อความ แล้วกดเริ่มอ่าน</p>
+      </div>
+
+      <div class="work-grid" id="work-grid">
+        <section class="panel media-panel" id="media-panel" aria-labelledby="media-title" hidden>
+          <h2 id="media-title">รูปเอกสาร</h2>
+          <div class="preview-frame" id="preview-frame" hidden>
+            <img id="image-preview" alt="รูปเอกสารต้นฉบับที่เลือก">
+          </div>
+          <div class="camera-frame" id="camera-frame" hidden>
+            <video id="camera-video" playsinline muted autoplay aria-label="ภาพจากกล้อง"></video>
+          </div>
+          <progress id="ocr-progress" aria-label="ความคืบหน้าการอ่านข้อความจากรูป" hidden></progress>
+          <p class="panel-status" id="media-status" role="status" aria-atomic="true"></p>
+          <div class="media-actions">
+            <button type="button" class="button button-primary wide-button" id="capture" hidden aria-disabled="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> ถ่ายรูป
+            </button>
+            <button type="button" class="button button-primary wide-button" id="recognize" hidden aria-disabled="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg> อ่านข้อความจากรูป
+            </button>
+            <button type="button" class="button button-outline" id="retake" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> เปิดกล้องอีกครั้ง
+            </button>
+            <button type="button" class="button button-outline" id="native-camera" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> ถ่ายผ่านแอปกล้อง
+            </button>
+            <button type="button" class="button button-outline" id="replace-image">
+              <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg> เลือกรูปจากเครื่อง
+            </button>
+          </div>
+        </section>
+
+        <section class="panel editor-panel" aria-labelledby="editor-label">
+          <label id="editor-label" class="editor-label" for="reading-text">ข้อความที่จะอ่าน</label>
+          <p id="editor-tip">พิมพ์หรือวางข้อความในช่องนี้</p>
+          <textarea id="reading-text" aria-describedby="editor-tip" dir="auto" placeholder="ใส่ข้อความที่นี่…" spellcheck="false" autocomplete="off"></textarea>
+        </section>
+      </div>
+
+      <section class="player" aria-labelledby="player-title">
+        <div class="player-heading">
+          <span class="player-icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+          <div>
+            <h2 id="player-title">ตัวอ่านเสียง</h2>
+            <p id="player-status" role="status" aria-atomic="true">พร้อมเริ่มอ่าน</p>
+          </div>
+        </div>
+        <div class="player-actions">
+          <button type="button" class="button button-primary" id="play">
+            <svg class="icon" aria-hidden="true"><use id="play-icon" href="#i-play"/></svg><span id="play-label">เริ่มอ่าน</span>
+          </button>
+          <button type="button" class="button button-outline button-stop" id="stop" aria-disabled="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg> หยุดเสียง
+          </button>
+          <button type="button" class="button button-outline" id="replay" aria-disabled="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg> อ่านใหม่
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="site-footer">
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+      <span>รูปและข้อความของคุณประมวลผลบนอุปกรณ์นี้</span>
+    </footer>
+  </main>
+
+  <input type="file" id="file-input" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+  <input type="file" id="capture-input" accept="image/*" capture="environment" hidden>
+
+  <dialog class="dialog" id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">ตั้งค่าเสียง</h2>
+      <fieldset>
+        <legend>ความเร็วในการอ่าน</legend>
+        <div class="speed-options">
+          <label><input type="radio" name="rate" value="slow"><span>ช้า</span></label>
+          <label><input type="radio" name="rate" value="normal" checked><span>ปกติ</span></label>
+          <label><input type="radio" name="rate" value="fast"><span>เร็ว</span></label>
+        </div>
+      </fieldset>
+      <label class="voice-label" for="voice">เสียงอ่าน</label>
+      <select id="voice" aria-describedby="voice-note"></select>
+      <p class="voice-note" id="voice-note" role="status" aria-atomic="true"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-outline" id="sample">
+          <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg> ลองฟังเสียง
+        </button>
+        <button type="button" class="button button-outline button-stop" id="dialog-stop" aria-disabled="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg> หยุดเสียง
+        </button>
+        <button type="submit" class="button button-primary">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> เสร็จแล้ว
+        </button>
+      </div>
+      <p class="notice" id="settings-status" role="status" aria-atomic="true"></p>
+    </form>
+  </dialog>
+</body>
+</html>
